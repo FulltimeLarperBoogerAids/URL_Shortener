@@ -5,7 +5,8 @@
 /node_modules/
 /.dist
 
-
+/src/testing
+/src/testing/*
 
 src/db/*
 
