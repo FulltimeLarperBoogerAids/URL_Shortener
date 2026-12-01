@@ -1,33 +1,21 @@
-import express, {type Response, type Request, Router} from "express";
+import { type Response, type Request, Router } from "express";
+import * as urlDb from "../db/PGWrapper.js";
 
 const shortenRouter = Router();
 
-shortenRouter.get("/",(req: Request, res: Response) => {
+shortenRouter.get("/", async (req: Request, res: Response) => {
+  const { url_origin } = req.body;
 
-    res.status(200).json({
-        //SELECT id, url_origin, url_short, created_at, updated_at FROM url_table 
-    })
-
+  res.status(200).json(await urlDb.fetch_all(url_origin));
 });
 
-shortenRouter.get("/:id",(req: Request, res: Response) => {
-
-    res.status(200).json({
-        //SELECT id, url_origin, url_short, created_at, updated_at  FROM url_table WHERE id LIKE req.params.id;
-    })
-
-});
-
-
-shortenRouter.post("/", (req: Request, res: Response)=>{
-    const 
-
-
+shortenRouter.post("/create", async (req: Request, res: Response) => {
+  const { url_origin } = req.body;
+  res.status(200).json(await urlDb.create_url_short(url_origin));
 });
 
 shortenRouter.patch;
 
 shortenRouter.delete;
-
 
 export default shortenRouter;

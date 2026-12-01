@@ -1,9 +1,15 @@
 .env
+.DS_Store
 
 /node_modules
 /node_modules/
+/.dist
+
+
 
 src/db/*
+
+
 
 !src/db/migrations
 !src/db/migrations/**
