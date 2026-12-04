@@ -1,5 +1,5 @@
 import { Pool, type QueryResultRow } from "pg";
-import UrlShorten from "../shortening_service.js";
+import  UrlShorten   from "../helpers/shortening_service.js";
 
 export interface UrlOriginRow {
   url_origin: string;

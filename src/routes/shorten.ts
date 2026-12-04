@@ -14,8 +14,18 @@ shortenRouter.post("/create", async (req: Request, res: Response) => {
   res.status(200).json(await urlDb.create_url_short(url_origin));
 });
 
-shortenRouter.patch;
+shortenRouter.patch("/", async (req:Request, res: Response)=>{
+  const { url_origin, url_new } = req.body;
 
-shortenRouter.delete;
+  res.status(200).json(await urlDb.update_url(url_origin, url_new));
+
+});
+
+shortenRouter.delete("/", async (req:Request, res: Response)=>{
+  const { url_origin} = req.body;
+
+  res.status(200).json(await urlDb.delete_url(url_origin));
+
+});;
 
 export default shortenRouter;
