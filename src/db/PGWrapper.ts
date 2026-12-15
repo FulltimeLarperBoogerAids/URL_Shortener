@@ -1,5 +1,5 @@
 import { Pool, type QueryResultRow } from "pg";
-import  UrlShorten   from "../helpers/shortening_service.js";
+import { shortCodeFromString } from "../helpers/shortening_service.js";
 
 export interface UrlOriginRow {
   url_origin: string;
@@ -36,7 +36,7 @@ export async function create_url_short(
 ): Promise<FullEntryRow | null> {
   const { rows } = await pool.query<FullEntryRow>(
     "INSERT INTO url_table (url_origin, url_short) VALUES ($1, $2) RETURNING id, url_origin, url_short, created_at, updated_at",
-    [urlOrigin, UrlShorten(urlOrigin)],
+    [urlOrigin, shortCodeFromString(urlOrigin)],
   );
   return rows[0] ?? null;
 }
